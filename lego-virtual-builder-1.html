@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧱 LEGO Virtual Builder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22body%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EE1111%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23990000%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22top%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FF3333%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23CC0000%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22side%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%220%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23880000%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23660000%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3C%21--%20Brick%20body%20--%3E%0A%20%20%3Crect%20x%3D%224%22%20y%3D%2228%22%20width%3D%2256%22%20height%3D%2228%22%20rx%3D%223%22%20fill%3D%22url%28%23body%29%22/%3E%0A%20%20%3C%21--%20Top%20face%20--%3E%0A%20%20%3Crect%20x%3D%224%22%20y%3D%2222%22%20width%3D%2256%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22url%28%23top%29%22/%3E%0A%20%20%3C%21--%20Bottom%20shadow%20--%3E%0A%20%20%3Crect%20x%3D%224%22%20y%3D%2250%22%20width%3D%2256%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%23660000%22/%3E%0A%20%20%3C%21--%20Stud%20TL%20body%20--%3E%0A%20%20%3Cellipse%20cx%3D%2218%22%20cy%3D%2222%22%20rx%3D%229%22%20ry%3D%225%22%20fill%3D%22%23BB0000%22/%3E%0A%20%20%3Crect%20x%3D%229%22%20y%3D%2210%22%20width%3D%2218%22%20height%3D%2212%22%20fill%3D%22%23CC1111%22/%3E%0A%20%20%3Cellipse%20cx%3D%2218%22%20cy%3D%2210%22%20rx%3D%229%22%20ry%3D%225%22%20fill%3D%22%23FF4444%22/%3E%0A%20%20%3Cellipse%20cx%3D%2216%22%20cy%3D%228%22%20rx%3D%224%22%20ry%3D%222%22%20fill%3D%22rgba%28255%2C255%2C255%2C0.3%29%22/%3E%0A%20%20%3C%21--%20Stud%20TR%20body%20--%3E%0A%20%20%3Cellipse%20cx%3D%2246%22%20cy%3D%2222%22%20rx%3D%229%22%20ry%3D%225%22%20fill%3D%22%23BB0000%22/%3E%0A%20%20%3Crect%20x%3D%2237%22%20y%3D%2210%22%20width%3D%2218%22%20height%3D%2212%22%20fill%3D%22%23CC1111%22/%3E%0A%20%20%3Cellipse%20cx%3D%2246%22%20cy%3D%2210%22%20rx%3D%229%22%20ry%3D%225%22%20fill%3D%22%23FF4444%22/%3E%0A%20%20%3Cellipse%20cx%3D%2244%22%20cy%3D%228%22%20rx%3D%224%22%20ry%3D%222%22%20fill%3D%22rgba%28255%2C255%2C255%2C0.3%29%22/%3E%0A%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Bebas+Neue&display=swap');
+
+:root {
+  --red:#CC0000; --yellow:#F2CD37; --bg:#0d0d1a;
+  --panel:#14141f; --panel2:#1c1c2e; --border:#252538;
+  --text:#e8e8f0; --muted:#6666aa;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;}
+
+/* ── HEADER ── */
+#hdr{
+  background:linear-gradient(135deg,#cc0000 0%,#880000 100%);
+  height:52px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 14px;flex-shrink:0;box-shadow:0 3px 20px rgba(200,0,0,.65);z-index:50;
+}
+.hdr-logo{display:flex;align-items:center;gap:10px;}
+.logo-badge{
+  background:var(--yellow);color:#111;font-family:'Bebas Neue',sans-serif;
+  font-size:20px;letter-spacing:2px;padding:3px 12px;border-radius:6px;
+  border:3px solid #111;box-shadow:2px 2px 0 #111;
+}
+.hdr-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;color:var(--yellow);text-shadow:1px 2px 0 rgba(0,0,0,.5);}
+.hdr-right{display:flex;align-items:center;gap:10px;}
+.pill{background:rgba(0,0,0,.4);border:2px solid var(--yellow);border-radius:20px;padding:3px 14px;font-weight:800;font-size:13px;color:var(--yellow);}
+
+/* ── BODY LAYOUT ── */
+#body{display:flex;flex:1;overflow:hidden;}
+
+/* ── LEFT PANEL ── */
+#lpanel{
+  width:215px;background:var(--panel);border-right:2px solid var(--border);
+  display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0;z-index:10;
+}
+#lpanel::-webkit-scrollbar{width:4px;}
+#lpanel::-webkit-scrollbar-track{background:#0a0a12;}
+#lpanel::-webkit-scrollbar-thumb{background:#333;border-radius:2px;}
+
+.psec{padding:11px 12px;border-bottom:1px solid var(--border);}
+.ptitle{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1.5px;color:var(--yellow);margin-bottom:9px;}
+
+/* Tools */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.tbtn{
+  background:#202030;border:2px solid transparent;border-radius:8px;
+  padding:8px 3px;cursor:pointer;text-align:center;transition:.12s;
+  font-size:17px;color:white;display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.tbtn span{font-size:9px;font-weight:700;color:#999;}
+.tbtn:hover{background:#2a2a45;border-color:#4444aa;}
+.tbtn.active{background:#252550;border-color:var(--yellow);}
+.tbtn.active span{color:var(--yellow);}
+
+/* Row controls */
+.row3{display:flex;align-items:center;gap:6px;}
+.icobtn{
+  width:28px;height:28px;background:#202030;border:2px solid #333;border-radius:6px;
+  color:white;font-size:15px;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;transition:.12s;font-weight:900;flex-shrink:0;
+}
+.icobtn:hover{background:#2a2a45;border-color:var(--yellow);}
+.midval{flex:1;text-align:center;background:#202030;border-radius:6px;padding:4px;font-weight:900;font-size:13px;border:2px solid #333;}
+
+/* Piece list */
+.plist{display:flex;flex-direction:column;gap:3px;}
+.pitem{
+  background:#202030;border:2px solid transparent;border-radius:7px;
+  padding:6px 9px;cursor:pointer;display:flex;align-items:center;
+  gap:8px;font-size:12px;font-weight:700;transition:.12s;
+}
+.pitem:hover{background:#2a2a45;border-color:#4444aa;}
+.pitem.active{background:#20204a;border-color:var(--yellow);}
+.pprev{display:flex;gap:2px;flex-wrap:wrap;align-content:center;width:34px;height:18px;overflow:hidden;}
+.sdot{width:7px;height:7px;border-radius:50%;border:1px solid rgba(0,0,0,.4);flex-shrink:0;}
+
+/* Colors */
+.cpal{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;}
+.csw{
+  aspect-ratio:1;border-radius:5px;cursor:pointer;border:2px solid transparent;
+  transition:.12s;box-shadow:0 2px 4px rgba(0,0,0,.4);
+}
+.csw:hover{transform:scale(1.2);z-index:1;border-color:rgba(255,255,255,.5);}
+.csw.active{border-color:#fff;box-shadow:0 0 0 2px var(--yellow),0 2px 8px rgba(0,0,0,.5);transform:scale(1.12);}
+
+/* Action buttons */
+.abtns{display:flex;flex-direction:column;gap:5px;}
+.abtn{
+  padding:9px 11px;border-radius:8px;font-family:'Nunito',sans-serif;
+  font-weight:800;font-size:12px;cursor:pointer;border:none;
+  display:flex;align-items:center;gap:6px;transition:.12s;
+}
+.abtn:hover{transform:translateY(-1px);filter:brightness(1.12);}
+.abtn:active{transform:none;}
+.a-save{background:linear-gradient(135deg,#1a8a44,#136633);color:#fff;}
+.a-load{background:linear-gradient(135deg,#1a65aa,#104080);color:#fff;}
+.a-undo,.a-redo{background:#202030;color:#ddd;border:2px solid #333;flex:1;justify-content:center;}
+.a-clear{background:linear-gradient(135deg,#aa2222,#771515);color:#fff;}
+.brow{display:flex;gap:5px;}
+
+/* ── CANVAS ── */
+#cvarea{flex:1;position:relative;overflow:hidden;}
+#c3d{width:100%;height:100%;display:block;cursor:crosshair;}
+
+/* HUD Overlays */
+.hud{
+  position:absolute;pointer-events:none;backdrop-filter:blur(6px);
+  background:rgba(5,5,20,.6);border-radius:20px;padding:4px 14px;
+  font-weight:800;font-size:12px;white-space:nowrap;
+}
+#hud-layer{top:13px;left:50%;transform:translateX(-50%);border:2px solid var(--yellow);color:var(--yellow);}
+#hud-tool{top:13px;right:13px;border:2px solid #444;color:#ddd;}
+#hud-hint{bottom:13px;left:50%;transform:translateX(-50%);border:1px solid #333;color:#666;font-size:11px;}
+
+/* ── RIGHT PANEL ── */
+#rpanel{
+  width:186px;background:var(--panel);border-left:2px solid var(--border);
+  display:flex;flex-direction:column;padding:11px;gap:9px;flex-shrink:0;overflow-y:auto;
+}
+.rbox{background:#202030;border-radius:9px;padding:10px;border:1px solid var(--border);}
+.rbox-t{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1.5px;color:var(--yellow);margin-bottom:7px;}
+.srow{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;color:#888;}
+.sval{color:#eee;font-weight:700;}
+.cused{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;}
+.cdot{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);}
+.shortcut{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;color:#888;}
+.key{background:#2a2a4a;border-radius:4px;padding:1px 5px;font-weight:700;color:#ccc;font-size:9px;}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);
+  background:var(--panel2);border:2px solid var(--yellow);border-radius:12px;
+  padding:11px 22px;font-weight:700;font-size:13px;z-index:9999;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 30px rgba(0,0,0,.6);
+  pointer-events:none;max-width:420px;text-align:center;
+}
+#toast.show{transform:translateX(-50%) translateY(0);}
+#toast.ok{border-color:#27ae60;color:#2ecc71;}
+#toast.err{border-color:#e74c3c;color:#ff6b6b;}
+#toast.info{border-color:var(--yellow);color:var(--yellow);}
+
+/* ── MODAL ── */
+#moverlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);
+  z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(5px);
+}
+#moverlay.show{display:flex;}
+.modal{background:var(--panel2);border:2px solid var(--border);border-radius:16px;padding:26px;width:350px;box-shadow:0 20px 60px rgba(0,0,0,.7);}
+.modal h2{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:2px;color:var(--yellow);margin-bottom:14px;}
+.modal input{width:100%;background:#202030;border:2px solid #444;border-radius:8px;color:#fff;padding:9px 13px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;outline:none;margin-bottom:14px;transition:border-color .2s;}
+.modal input:focus{border-color:var(--yellow);}
+.mbtns{display:flex;gap:9px;justify-content:flex-end;}
+.mbtn{padding:9px 18px;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;border:none;transition:.12s;}
+.mbtn:hover{transform:translateY(-1px);filter:brightness(1.12);}
+.mbtn.primary{background:linear-gradient(135deg,#1a8a44,#136633);color:#fff;}
+.mbtn.cancel{background:#202030;color:#999;border:2px solid #444;}
+
+#fileInput{display:none;}
+
+/* ── SOUND TOGGLE ── */
+#sound-toggle {
+  background:rgba(0,0,0,.35); border:2px solid rgba(255,215,0,.5); border-radius:20px;
+  padding:3px 10px; font-weight:800; font-size:12px; color:var(--yellow);
+  cursor:pointer; transition:.15s; display:flex; align-items:center; gap:5px;
+  font-family:'Nunito',sans-serif;
+}
+#sound-toggle:hover { border-color:var(--yellow); background:rgba(0,0,0,.5); }
+#sound-toggle.muted { opacity:.5; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="hdr">
+  <div class="hdr-logo">
+    <div class="logo-badge">LEGO</div>
+    <div class="hdr-title">Virtual Builder</div>
+  </div>
+  <div class="hdr-right">
+    <button id="sound-toggle" onclick="toggleSound()" title="Som">🔊 Som</button>
+    <div class="pill">🧱 <span id="counter">0</span> peças</div>
+  </div>
+</div>
+
+<div id="body">
+
+  <!-- LEFT PANEL -->
+  <div id="lpanel">
+
+    <div class="psec">
+      <div class="ptitle">🛠️ Ferramentas</div>
+      <div class="tools">
+        <div class="tbtn active" data-tool="add"    onclick="setTool('add')">➕<span>Adicionar</span></div>
+        <div class="tbtn"        data-tool="remove" onclick="setTool('remove')">🗑️<span>Remover</span></div>
+        <div class="tbtn"        data-tool="paint"  onclick="setTool('paint')">🎨<span>Pintar</span></div>
+      </div>
+    </div>
+
+    <div class="psec">
+      <div class="ptitle">📐 Camada (Andar)</div>
+      <div class="row3">
+        <div class="icobtn" onclick="chgLayer(-1)">▼</div>
+        <div class="midval" id="layerDisp">Nível 0</div>
+        <div class="icobtn" onclick="chgLayer(1)">▲</div>
+      </div>
+    </div>
+
+    <div class="psec">
+      <div class="ptitle">🔄 Rotação da Peça</div>
+      <div class="row3">
+        <div class="icobtn" onclick="chgRot(-1)">↺</div>
+        <div class="midval" id="rotDisp">0°</div>
+        <div class="icobtn" onclick="chgRot(1)">↻</div>
+      </div>
+    </div>
+
+    <div class="psec">
+      <div class="ptitle">🧱 Tipo de Peça</div>
+      <div class="plist" id="plist"></div>
+    </div>
+
+    <div class="psec">
+      <div class="ptitle">🎨 Cores Lego</div>
+      <div class="cpal" id="cpal"></div>
+    </div>
+
+    <div class="psec">
+      <div class="ptitle">⚡ Ações</div>
+      <div class="abtns">
+        <button class="abtn a-save"  onclick="startSave()">💾 SALVAR .legobuild</button>
+        <button class="abtn a-load"  onclick="document.getElementById('fileInput').click()">📂 IMPORTAR .legobuild</button>
+        <div class="brow">
+          <button class="abtn a-undo" onclick="doUndo()" title="Ctrl+Z">↩ Desfazer</button>
+          <button class="abtn a-redo" onclick="doRedo()" title="Ctrl+Y">↪ Refazer</button>
+        </div>
+        <button class="abtn a-clear" onclick="confirmClear()">🗑️ LIMPAR TUDO</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CANVAS AREA -->
+  <div id="cvarea">
+    <canvas id="c3d"></canvas>
+    <div class="hud" id="hud-layer">🏗️ Camada: <span id="hudLayer">0</span></div>
+    <div class="hud" id="hud-tool">➕ Adicionar</div>
+    <div class="hud" id="hud-hint">🖱️ Botão direito: girar câmera &nbsp;|&nbsp; Scroll: zoom &nbsp;|&nbsp; Click esq: usar ferramenta &nbsp;|&nbsp; R: girar peça</div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div id="rpanel">
+    <div class="rbox">
+      <div class="rbox-t">📊 Estatísticas</div>
+      <div class="srow"><span>Total peças:</span><span class="sval" id="stTotal">0</span></div>
+      <div class="srow"><span>Camadas usadas:</span><span class="sval" id="stLayers">0</span></div>
+      <div class="srow"><span>Tipos usados:</span><span class="sval" id="stTypes">0</span></div>
+      <div class="srow"><span>Cores usadas:</span><span class="sval" id="stColors">0</span></div>
+      <div class="cused" id="cused"></div>
+    </div>
+    <div class="rbox">
+      <div class="rbox-t">⌨️ Atalhos</div>
+      <div class="shortcut"><span>Adicionar peça</span><span class="key">A</span></div>
+      <div class="shortcut"><span>Remover peça</span><span class="key">D / Del</span></div>
+      <div class="shortcut"><span>Pintar peça</span><span class="key">P</span></div>
+      <div class="shortcut"><span>Desfazer</span><span class="key">Ctrl+Z</span></div>
+      <div class="shortcut"><span>Refazer</span><span class="key">Ctrl+Y</span></div>
+      <div class="shortcut"><span>Girar peça</span><span class="key">R</span></div>
+      <div class="shortcut"><span>+Camada</span><span class="key">↑</span></div>
+      <div class="shortcut"><span>-Camada</span><span class="key">↓</span></div>
+    </div>
+    <div class="rbox">
+      <div class="rbox-t">🖱️ Controles</div>
+      <div style="font-size:11px;color:#888;line-height:1.9">
+        <b style="color:#bbb">Click esq.:</b> usar ferramenta<br>
+        <b style="color:#bbb">Btn direito:</b> girar câmera<br>
+        <b style="color:#bbb">Scroll:</b> zoom in/out<br>
+        <b style="color:#bbb">Hover:</b> preview da peça
+      </div>
+    </div>
+    <div class="rbox">
+      <div class="rbox-t">📁 Formato .legobuild</div>
+      <div style="font-size:11px;color:#888;line-height:1.8">
+        Arquivo JSON com todas<br>as peças, posições e cores.<br><br>
+        <b style="color:#bbb">Salvar:</b> baixa o arquivo<br>
+        <b style="color:#bbb">Importar:</b> recarrega tudo
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- MODAL SAVE -->
+<div id="moverlay">
+  <div class="modal">
+    <h2>💾 SALVAR CONSTRUÇÃO</h2>
+    <input type="text" id="projName" placeholder="Nome do projeto (ex: minha-casa)..." maxlength="60" />
+    <div class="mbtns">
+      <button class="mbtn cancel" onclick="closeModal()">Cancelar</button>
+      <button class="mbtn primary" onclick="doSave()">💾 Baixar arquivo</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept=".legobuild" onchange="importFile(event)" />
+
+<script>
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  DATA DEFINITIONS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const COLORS = [
+  {n:'Vermelho',h:'#CC0000'},{n:'Azul',h:'#0055BF'},
+  {n:'Amarelo',h:'#F2CD37'},{n:'Verde',h:'#237841'},
+  {n:'Preto',h:'#222222'},{n:'Branco',h:'#F0F0F0'},
+  {n:'Laranja',h:'#FE8A18'},{n:'Cinza Claro',h:'#9BA19D'},
+  {n:'Cinza Esc.',h:'#4A4E51'},{n:'Marrom',h:'#6B3020'},
+  {n:'Rosa',h:'#FC97AC'},{n:'Roxo',h:'#6C0277'},
+  {n:'Ciano',h:'#00A3DA'},{n:'Lime',h:'#9DC209'},
+  {n:'Azul Esc.',h:'#00235C'},{n:'Salmão',h:'#E8A090'},
+  {n:'Areia',h:'#D5BA8F'},{n:'Transparente',h:'#9DDEF5'},
+];
+
+const PTYPES = [
+  {id:'1x1',   lbl:'1×1',  w:1,d:1,h:1.2},
+  {id:'1x2',   lbl:'1×2',  w:1,d:2,h:1.2},
+  {id:'1x3',   lbl:'1×3',  w:1,d:3,h:1.2},
+  {id:'1x4',   lbl:'1×4',  w:1,d:4,h:1.2},
+  {id:'2x2',   lbl:'2×2',  w:2,d:2,h:1.2},
+  {id:'2x3',   lbl:'2×3',  w:2,d:3,h:1.2},
+  {id:'2x4',   lbl:'2×4',  w:2,d:4,h:1.2},
+  {id:'2x6',   lbl:'2×6',  w:2,d:6,h:1.2},
+  {id:'plate', lbl:'Placa',w:2,d:4,h:0.38},
+  {id:'slope', lbl:'Rampa',w:2,d:2,h:1.2,slope:true},
+];
+
+const UNIT=1.0, BH=1.2, SR=0.21, SH=0.17, GRID=32, MAXLV=16;
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  STATE
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let pieces=[], hist=[], redoStack=[], meshMap={};
+let curTool='add', curColor='#CC0000', curType='2x4', curLayer=0, curRot=0;
+let pidCounter=0;
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  THREE.JS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let scene,camera,renderer,raycaster,mouseVec=new THREE.Vector2();
+let ghost=null, hitPlane;
+let rDrag=false, pm={x:0,y:0};
+let camTheta=0.85, camPhi=0.55, camR=42;
+
+function initThree(){
+  const cv=document.getElementById('c3d');
+  const area=document.getElementById('cvarea');
+
+  renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.setClearColor(0x0d0d1a);
+  doResize();
+
+  scene=new THREE.Scene();
+  scene.fog=new THREE.Fog(0x0d0d1a,70,130);
+
+  camera=new THREE.PerspectiveCamera(44,area.clientWidth/area.clientHeight,0.1,200);
+  applyCamPos();
+
+  // ── Lights ──
+  scene.add(new THREE.AmbientLight(0xffffff,0.5));
+  const sun=new THREE.DirectionalLight(0xfff8e8,1.0);
+  sun.position.set(30,50,20);
+  sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);
+  sun.shadow.camera.left=-60; sun.shadow.camera.right=60;
+  sun.shadow.camera.top=60;   sun.shadow.camera.bottom=-60;
+  sun.shadow.camera.far=150;
+  scene.add(sun);
+  const fill=new THREE.DirectionalLight(0x6688ff,0.3);
+  fill.position.set(-15,8,-10); scene.add(fill);
+
+  // ── Base plate ──
+  const bp=new THREE.Mesh(
+    new THREE.BoxGeometry(GRID,0.38,GRID),
+    new THREE.MeshLambertMaterial({color:0x2d7a2d})
+  );
+  bp.position.set(GRID/2-0.5,-0.19,GRID/2-0.5);
+  bp.receiveShadow=true; scene.add(bp);
+
+  // Stud dots on base plate
+  const sdMat=new THREE.MeshLambertMaterial({color:0x268a26});
+  for(let x=0;x<GRID;x++) for(let z=0;z<GRID;z++){
+    const sg=new THREE.CylinderGeometry(0.18,0.18,0.08,8);
+    const sm=new THREE.Mesh(sg,sdMat);
+    sm.position.set(x,0.01,z); scene.add(sm);
+  }
+
+  // ── Grid lines ──
+  const gv=[];
+  for(let i=0;i<=GRID;i++){
+    gv.push(i,0.02,0, i,0.02,GRID);
+    gv.push(0,0.02,i, GRID,0.02,i);
+  }
+  const gg=new THREE.BufferGeometry();
+  gg.setAttribute('position',new THREE.Float32BufferAttribute(gv,3));
+  scene.add(new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0x1a5c1a,transparent:true,opacity:.45})));
+
+  // ── Hit plane ──
+  hitPlane=new THREE.Mesh(
+    new THREE.PlaneGeometry(GRID*4,GRID*4),
+    new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide})
+  );
+  hitPlane.rotation.x=-Math.PI/2;
+  hitPlane.position.set(GRID/2-0.5,0.01,GRID/2-0.5);
+  scene.add(hitPlane);
+
+  raycaster=new THREE.Raycaster();
+
+  // ── Events ──
+  cv.addEventListener('mousemove',onMM);
+  cv.addEventListener('mousedown',onMD);
+  cv.addEventListener('mouseup',  onMU);
+  cv.addEventListener('wheel',    onWheel,{passive:false});
+  cv.addEventListener('contextmenu',e=>e.preventDefault());
+  cv.addEventListener('mouseleave',()=>{removeGhost();});
+  window.addEventListener('resize',doResize);
+  window.addEventListener('keydown',onKey);
+
+  // ── Render loop ──
+  (function loop(){requestAnimationFrame(loop);renderer.render(scene,camera);})();
+}
+
+function applyCamPos(){
+  const cx=GRID/2-0.5+camR*Math.sin(camPhi)*Math.sin(camTheta);
+  const cy=camR*Math.cos(camPhi);
+  const cz=GRID/2-0.5+camR*Math.sin(camPhi)*Math.cos(camTheta);
+  camera.position.set(cx,cy,cz);
+  camera.lookAt(GRID/2-0.5, curLayer*BH*0.25, GRID/2-0.5);
+}
+
+function doResize(){
+  const a=document.getElementById('cvarea');
+  renderer.setSize(a.clientWidth,a.clientHeight);
+  if(camera){camera.aspect=a.clientWidth/a.clientHeight;camera.updateProjectionMatrix();}
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  BRICK GEOMETRY FACTORY
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function getPT(id){return PTYPES.find(p=>p.id===id)||PTYPES[6];}
+
+function getDims(typeId,rot){
+  const pt=getPT(typeId);
+  return (rot===90||rot===270)?{w:pt.d,d:pt.w,h:pt.h}:{w:pt.w,d:pt.d,h:pt.h};
+}
+
+function h2i(h){return parseInt(h.replace('#',''),16);}
+function lighten(c,a){return ((Math.min(255,((c>>16)&0xff)+a))<<16)|((Math.min(255,((c>>8)&0xff)+a))<<8)|(Math.min(255,(c&0xff)+a));}
+function darken(c,a){ return ((Math.max(0,((c>>16)&0xff)-a))<<16)|((Math.max(0,((c>>8)&0xff)-a))<<8)|(Math.max(0,(c&0xff)-a));}
+
+function makeBrick(typeId,colorHex,rot,alpha){
+  const pt  =getPT(typeId);
+  const dims=getDims(typeId,rot);
+  const hex =h2i(colorHex);
+  const isTr=colorHex==='#9DDEF5';
+  const op  =alpha??1;
+  const bw  =dims.w*UNIT, bd=dims.d*UNIT, bh=pt.h*0.88;
+
+  const grp=new THREE.Group();
+
+  const mat=(c,isT)=>new THREE.MeshLambertMaterial({
+    color:c, transparent:isT||isTr||op<1, opacity:isTr?0.5:op
+  });
+
+  if(pt.slope){
+    // Sloped brick (wedge shape)
+    const verts=new Float32Array([
+      0,0,0,  bw,0,0,  bw,0,bd,  0,0,bd,
+      0,bh,0, bw,bh,0,
+    ]);
+    const idx=[
+      0,2,1, 0,3,2,  // bottom
+      0,1,5, 0,5,4,  // front
+      4,5,2, 4,2,3,  // slant top
+      0,4,3,          // left
+      1,2,5,          // right
+    ];
+    const sg=new THREE.BufferGeometry();
+    sg.setAttribute('position',new THREE.BufferAttribute(verts,3));
+    sg.setIndex(idx); sg.computeVertexNormals();
+    const sm=new THREE.Mesh(sg,mat(hex,false));
+    sm.castShadow=true; sm.receiveShadow=true;
+    grp.add(sm);
+  } else {
+    // Standard brick
+    const bodyMat=mat(hex,false);
+    const body=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),bodyMat);
+    body.position.set(bw/2-UNIT/2,bh/2,bd/2-UNIT/2);
+    body.castShadow=true; body.receiveShadow=true;
+    grp.add(body);
+
+    // Top face (lighter)
+    const topM=new THREE.Mesh(
+      new THREE.BoxGeometry(bw-0.05,0.05,bd-0.05),
+      mat(lighten(hex,40),false)
+    );
+    topM.position.set(bw/2-UNIT/2,bh+0.005,bd/2-UNIT/2);
+    grp.add(topM);
+
+    // Bottom under-tube (cylindrical detail for realism, simplified)
+    if(dims.w>1&&dims.d>1){
+      const tubeMat=mat(darken(hex,15),false);
+      for(let tx=0;tx<dims.w-1;tx++) for(let tz=0;tz<dims.d-1;tz++){
+        const tg=new THREE.CylinderGeometry(0.28,0.28,bh*0.9,8);
+        const tm=new THREE.Mesh(tg,tubeMat);
+        tm.position.set((tx+0.5)*UNIT,bh*0.45,(tz+0.5)*UNIT);
+        grp.add(tm);
+      }
+    }
+
+    // ── STUDS ──
+    const studMat  =mat(lighten(hex,22),false);
+    const studTopMat=mat(lighten(hex,50),false);
+    const studShMat=new THREE.MeshLambertMaterial({color:darken(hex,35),side:THREE.BackSide,transparent:isTr||op<1,opacity:isTr?0.4:op});
+
+    for(let sx=0;sx<dims.w;sx++){
+      for(let sz=0;sz<dims.d;sz++){
+        // Stud body
+        const sg=new THREE.CylinderGeometry(SR,SR,SH,12);
+        const sm=new THREE.Mesh(sg,studMat);
+        sm.position.set(sx*UNIT,bh+SH/2,sz*UNIT);
+        grp.add(sm);
+        // Stud top highlight
+        const stg=new THREE.CylinderGeometry(SR,SR,0.025,12);
+        const stm=new THREE.Mesh(stg,studTopMat);
+        stm.position.set(sx*UNIT,bh+SH+0.01,sz*UNIT);
+        grp.add(stm);
+        // Stud hollow (inner)
+        const sig=new THREE.CylinderGeometry(SR*0.6,SR*0.6,SH*0.8,8);
+        const sim=new THREE.Mesh(sig,studShMat);
+        sim.position.set(sx*UNIT,bh+SH*0.4,sz*UNIT);
+        grp.add(sim);
+      }
+    }
+  }
+  return grp;
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  GHOST / PREVIEW
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function showGhost(gx,gz){
+  removeGhost();
+  if(curTool!=='add') return;
+  const g=makeBrick(curType,curColor,curRot,0.45);
+  g.position.set(gx*UNIT,curLayer*BH,gz*UNIT);
+  g.name='ghost'; ghost=g; scene.add(ghost);
+}
+function removeGhost(){if(ghost){scene.remove(ghost);ghost=null;}}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  PLACE / REMOVE / PAINT
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function getCell(e){
+  const cv=document.getElementById('c3d');
+  const r=cv.getBoundingClientRect();
+  mouseVec.x=((e.clientX-r.left)/r.width)*2-1;
+  mouseVec.y=-((e.clientY-r.top)/r.height)*2+1;
+  raycaster.setFromCamera(mouseVec,camera);
+  const hits=raycaster.intersectObject(hitPlane);
+  if(!hits.length) return null;
+  return {gx:Math.floor(hits[0].point.x/UNIT), gz:Math.floor(hits[0].point.z/UNIT)};
+}
+
+function updateHitPlane(){
+  hitPlane.position.y=curLayer*BH+0.01;
+}
+
+function canPlace(gx,gz){
+  const d=getDims(curType,curRot);
+  if(gx<0||gz<0||gx+d.w>GRID||gz+d.d>GRID) return false;
+  for(const p of pieces){
+    if(p.layer!==curLayer) continue;
+    const pd=getDims(p.type,p.rotation);
+    if(gx<p.x+pd.w&&gx+d.w>p.x&&gz<p.z+pd.d&&gz+d.d>p.z) return false;
+  }
+  return true;
+}
+
+function place(gx,gz){
+  if(!canPlace(gx,gz)){toast('❌ Posição ocupada ou fora dos limites!','err');sndError();return;}
+  saveH();
+  const p={id:'p'+(++pidCounter),type:curType,color:curColor,x:gx,z:gz,layer:curLayer,rotation:curRot};
+  pieces.push(p); addMesh(p); updateUI();
+}
+
+function removePAt(gx,gz){
+  for(let i=pieces.length-1;i>=0;i--){
+    const p=pieces[i]; if(p.layer!==curLayer) continue;
+    const d=getDims(p.type,p.rotation);
+    if(gx>=p.x&&gx<p.x+d.w&&gz>=p.z&&gz<p.z+d.d){
+      saveH(); pieces.splice(i,1);
+      if(meshMap[p.id]){scene.remove(meshMap[p.id]);delete meshMap[p.id];}
+      updateUI();sndRemove(); return;
+    }
+  }
+}
+
+function paintAt(gx,gz){
+  for(let i=pieces.length-1;i>=0;i--){
+    const p=pieces[i]; if(p.layer!==curLayer) continue;
+    const d=getDims(p.type,p.rotation);
+    if(gx>=p.x&&gx<p.x+d.w&&gz>=p.z&&gz<p.z+d.d){
+      saveH(); pieces[i].color=curColor;
+      if(meshMap[p.id]){scene.remove(meshMap[p.id]);delete meshMap[p.id];}
+      addMesh(pieces[i]); updateUI();sndPaint(); return;
+    }
+  }
+}
+
+function addMesh(p){
+  const m=makeBrick(p.type,p.color,p.rotation,1);
+  m.position.set(p.x*UNIT,p.layer*BH,p.z*UNIT);
+  m.userData.pid=p.id; scene.add(m); meshMap[p.id]=m;
+}
+
+function rebuild(){
+  Object.values(meshMap).forEach(m=>scene.remove(m));
+  meshMap={}; pieces.forEach(addMesh); updateUI();
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  MOUSE & KEY EVENTS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function onMM(e){
+  if(rDrag){
+    camTheta-=(e.clientX-pm.x)*0.007;
+    camPhi=Math.max(0.08,Math.min(1.45,camPhi-(e.clientY-pm.y)*0.007));
+    pm={x:e.clientX,y:e.clientY};
+    applyCamPos(); return;
+  }
+  const c=getCell(e);
+  if(c&&curTool==='add') showGhost(c.gx,c.gz);
+  else removeGhost();
+}
+
+function onMD(e){
+  if(e.button===2){rDrag=true;pm={x:e.clientX,y:e.clientY};return;}
+  if(e.button===0){
+    const c=getCell(e); if(!c) return;
+    if     (curTool==='add')    place(c.gx,c.gz);
+    else if(curTool==='remove') removePAt(c.gx,c.gz);
+    else if(curTool==='paint')  paintAt(c.gx,c.gz);
+  }
+}
+function onMU(e){if(e.button===2) rDrag=false;}
+
+function onWheel(e){
+  e.preventDefault();
+  camR=Math.max(7,Math.min(85,camR*(1+e.deltaY*0.001)));
+  applyCamPos();
+}
+
+function onKey(e){
+  if(e.target.tagName==='INPUT') return;
+  if(e.ctrlKey&&e.key==='z'){e.preventDefault();doUndo();return;}
+  if(e.ctrlKey&&e.key==='y'){e.preventDefault();doRedo();return;}
+  switch(e.key.toLowerCase()){
+    case 'a':         setTool('add');    break;
+    case 'd':
+    case 'delete':    setTool('remove'); break;
+    case 'p':         setTool('paint');  break;
+    case 'r':         chgRot(1);         break;
+    case 'arrowup':   e.preventDefault();chgLayer(1);  break;
+    case 'arrowdown': e.preventDefault();chgLayer(-1); break;
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  CONTROLS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function setTool(t){
+  curTool=t;
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));
+  const nm={add:'➕ Adicionar',remove:'🗑️ Remover',paint:'🎨 Pintar'};
+  document.getElementById('hud-tool').textContent=nm[t];sndSelect();
+  removeGhost();
+}
+
+function chgLayer(d){
+  curLayer=Math.max(0,Math.min(MAXLV-1,curLayer+d));
+  document.getElementById('layerDisp').textContent='Nível '+curLayer;
+  document.getElementById('hudLayer').textContent=curLayer;
+  updateHitPlane(); removeGhost();sndLayer(delta>0);
+}
+
+function chgRot(d){
+  curRot=((curRot+d*90)+360)%360;
+  document.getElementById('rotDisp').textContent=curRot+'°';
+  removeGhost();sndSelect();
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  UNDO / REDO
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function saveH(){
+  hist.push(JSON.parse(JSON.stringify(pieces)));
+  redoStack=[];
+  if(hist.length>60) hist.shift();
+}
+function doUndo(){
+  if(!hist.length){toast('Nada para desfazer','err');sndError();return;}
+  redoStack.push(JSON.parse(JSON.stringify(pieces)));
+  pieces=hist.pop(); rebuild(); toast('↩ Desfeito','info');sndUndo();
+}
+function doRedo(){
+  if(!redoStack.length){toast('Nada para refazer','err');sndError();return;}
+  hist.push(JSON.parse(JSON.stringify(pieces)));
+  pieces=redoStack.pop(); rebuild(); toast('↪ Refeito','info');sndRedo();
+}
+function confirmClear(){
+  if(!pieces.length){toast('A construção já está vazia!','err');return;}
+  if(confirm(`⚠️ Limpar ${pieces.length} peça(s)? Esta ação não pode ser desfeita facilmente.`)){
+    saveH(); pieces=[]; rebuild(); toast('🗑️ Construção limpa!','ok');
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  SAVE / LOAD
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function startSave(){
+  document.getElementById('projName').value='';
+  document.getElementById('moverlay').classList.add('show');
+  setTimeout(()=>document.getElementById('projName').focus(),80);
+}
+function closeModal(){document.getElementById('moverlay').classList.remove('show');}
+
+document.getElementById('projName').addEventListener('keydown',e=>{
+  if(e.key==='Enter') doSave();
+  if(e.key==='Escape') closeModal();
+});
+
+function getThumbnail(){
+  try{renderer.render(scene,camera);return renderer.domElement.toDataURL('image/jpeg',0.4);}
+  catch(e){return '';}
+}
+
+function doSave(){
+  let name=(document.getElementById('projName').value.trim())||'minha-construcao';
+  const colors=[...new Set(pieces.map(p=>p.color))];
+  const payload={
+    version:'1.0',
+    name,
+    created:new Date().toISOString(),
+    grid_size:{x:GRID,y:GRID,z:MAXLV},
+    pieces:pieces.map(p=>({
+      id:p.id, type:p.type, color:p.color,
+      position:{x:p.x,y:p.z,z:p.layer},
+      rotation:p.rotation,
+    })),
+    metadata:{
+      total_pieces:pieces.length,
+      colors_used:colors,
+      thumbnail:getThumbnail(),
+    }
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=name.replace(/\s+/g,'-').toLowerCase()+'.legobuild';
+  a.click(); URL.revokeObjectURL(url);
+  closeModal();
+  toast(`💾 "${name}" salvo — ${pieces.length} peças!`,'ok');sndSave();
+}
+
+function importFile(e){
+  const file=e.target.files[0]; if(!file) return;
+  e.target.value='';
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const d=JSON.parse(ev.target.result);
+      if(!d.version||!Array.isArray(d.pieces)) throw new Error('Estrutura de arquivo inválida.');
+      if(d.version!=='1.0'&&d.version!=='1') throw new Error(`Versão "${d.version}" não suportada.`);
+      saveH();
+      pieces=d.pieces.map(p=>({
+        id:p.id||('p'+(++pidCounter)),
+        type:p.type||'2x4',
+        color:p.color||'#CC0000',
+        x:p.position.x, z:p.position.y, layer:p.position.z,
+        rotation:p.rotation||0,
+      }));
+      // sync idCounter
+      pieces.forEach(p=>{
+        const n=parseInt(p.id.replace('p',''));
+        if(!isNaN(n)&&n>pidCounter) pidCounter=n;
+      });
+      pidCounter++;
+      rebuild();
+      toast(`📂 "${d.name||'Sem nome'}" — ${pieces.length} peças carregadas!`,'ok');sndLoad();
+    }catch(err){
+      toast('❌ Arquivo inválido: '+err.message,'err');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  UI UPDATE
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function updateUI(){
+  document.getElementById('counter').textContent=pieces.length;
+  document.getElementById('stTotal').textContent=pieces.length;
+  document.getElementById('stLayers').textContent=new Set(pieces.map(p=>p.layer)).size;
+  document.getElementById('stTypes').textContent=new Set(pieces.map(p=>p.type)).size;
+  const cs=[...new Set(pieces.map(p=>p.color))];
+  document.getElementById('stColors').textContent=cs.length;
+  document.getElementById('cused').innerHTML=cs.map(c=>`<div class="cdot" style="background:${c}" title="${c}"></div>`).join('');
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  TOAST
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let tTimer;
+function toast(msg,type='info'){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='show '+type;
+  clearTimeout(tTimer);
+  tTimer=setTimeout(()=>t.className='',3200);
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  INIT PANELS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function initColors(){
+  const el=document.getElementById('cpal');
+  COLORS.forEach(c=>{
+    const sw=document.createElement('div');
+    sw.className='csw'+(c.h===curColor?' active':'');
+    sw.style.background=c.h; sw.title=c.n;
+    sw.onclick=()=>{
+      curColor=c.h;
+      document.querySelectorAll('.csw').forEach(s=>s.classList.remove('active'));
+      sw.classList.add('active'); removeGhost();
+    };
+    el.appendChild(sw);
+  });
+}
+
+function initPieces(){
+  const el=document.getElementById('plist');
+  PTYPES.forEach(pt=>{
+    const item=document.createElement('div');
+    item.className='pitem'+(pt.id===curType?' active':'');
+    item.dataset.pid=pt.id;
+    const sw=Math.min(pt.w,4), sd=Math.min(pt.d,3);
+    const dots=Array(sw*sd).fill(0).map(()=>`<div class="sdot" style="background:${curColor}"></div>`).join('');
+    item.innerHTML=`<div class="pprev">${dots}</div><span>${pt.lbl}</span>`;
+    item.onclick=()=>{
+      curType=pt.id;
+      document.querySelectorAll('.pitem').forEach(i=>i.classList.remove('active'));
+      item.classList.add('active'); removeGhost();
+    };
+    el.appendChild(item);
+  });
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  BOOTSTRAP
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+window.addEventListener('DOMContentLoaded',()=>{
+  initThree();
+  initColors();
+  initPieces();
+  updateHitPlane();
+  updateUI();
+  toast('🧱 Bem-vindo ao LEGO Virtual Builder! Clique na grade verde para colocar peças.','info');
+});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  🔊 SOUND ENGINE (Web Audio API — sem arquivos externos)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let _actx = null, _soundOn = true;
+
+function getACtx() {
+  if (!_actx) _actx = new (window.AudioContext || window.webkitAudioContext)();
+  if (_actx.state === 'suspended') _actx.resume();
+  return _actx;
+}
+
+function toggleSound() {
+  _soundOn = !_soundOn;
+  const btn = document.getElementById('sound-toggle');
+  btn.textContent = _soundOn ? '🔊 Som' : '🔇 Mudo';
+  btn.classList.toggle('muted', !_soundOn);
+}
+
+// Master gain (avoid clipping)
+function masterGain(ctx, val=0.4) {
+  const g = ctx.createGain(); g.gain.value = val;
+  g.connect(ctx.destination); return g;
+}
+
+// ── PLACE: plástico "snap" ──
+function sndPlace() {
+  if (!_soundOn) return;
+  const ctx = getACtx(), now = ctx.currentTime;
+  const mg = masterGain(ctx, 0.35);
+
+  // Transient click (noise burst)
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 0.04, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/d.length, 3);
+  const ns = ctx.createBufferSource(); ns.buffer = buf;
+  const nf = ctx.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=3200; nf.Q.value=1.5;
+  const ng = ctx.createGain(); ng.gain.setValueAtTime(0.7, now); ng.gain.exponentialRampToValueAtTime(0.001, now+0.04);
+  ns.connect(nf); nf.connect(ng); ng.connect(mg); ns.start(now);
+
+  // Tonal click
+  const osc = ctx.createOscillator(); osc.type='square'; osc.frequency.setValueAtTime(900, now);
+  osc.frequency.exponentialRampToValueAtTime(200, now+0.06);
+  const og = ctx.createGain(); og.gain.setValueAtTime(0.4, now); og.gain.exponentialRampToValueAtTime(0.001, now+0.08);
+  const of = ctx.createBiquadFilter(); of.type='lowpass'; of.frequency.value=1800;
+  osc.connect(of); of.connect(og); og.connect(mg);
+  osc.start(now); osc.stop(now+0.1);
+}
+
+// ── REMOVE: "pop" ──
+function sndRemove() {
+  if (!_soundOn) return;
+  const ctx = getACtx(), now = ctx.currentTime;
+  const mg = masterGain(ctx, 0.3);
+
+  const osc = ctx.createOscillator(); osc.type='sine';
+  osc.frequency.setValueAtTime(500, now);
+  osc.frequency.exponentialRampToValueAtTime(80, now+0.12);
+  const g = ctx.createGain(); g.gain.setValueAtTime(0.7, now); g.gain.exponentialRampToValueAtTime(0.001, now+0.15);
+  osc.connect(g); g.connect(mg); osc.start(now); osc.stop(now+0.18);
+
+  // Sub thump
+  const o2 = ctx.createOscillator(); o2.type='sine'; o2.frequency.setValueAtTime(120, now);
+  o2.frequency.exponentialRampToValueAtTime(40, now+0.1);
+  const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.4, now); g2.gain.exponentialRampToValueAtTime(0.001, now+0.12);
+  o2.connect(g2); g2.connect(mg); o2.start(now); o2.stop(now+0.15);
+}
+
+// ── PAINT: pincel "swish" ──
+function sndPaint() {
+  if (!_soundOn) return;
+  const ctx = getACtx(), now = ctx.currentTime;
+  const mg = masterGain(ctx, 0.2);
+
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 0.15, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random()*2-1) * Math.sin(i/d.length * Math.PI);
+  const ns = ctx.createBufferSource(); ns.buffer = buf;
+  const f = ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=4000; f.Q.value=0.8;
+  const g = ctx.createGain(); g.gain.setValueAtTime(0.6, now); g.gain.exponentialRampToValueAtTime(0.001, now+0.15);
+  ns.connect(f); f.connect(g); g.connect(mg); ns.start(now);
+
+  // Tiny tone flourish
+  const osc = ctx.createOscillator(); osc.type='sine'; osc.frequency.value=1200;
+  const og = ctx.createGain(); og.gain.setValueAtTime(0.15, now); og.gain.exponentialRampToValueAtTime(0.001, now+0.1);
+  osc.connect(og); og.connect(mg); osc.start(now); osc.stop(now+0.12);
+}
+
+// ── UNDO: dois tons descendo ──
+function sndUndo() {
+  if (!_soundOn) return;
+  const ctx = getACtx(), now = ctx.currentTime;
+  const mg = masterGain(ctx, 0.25);
+  [440, 330].forEach((freq, i) => {
+    const osc = ctx.createOscillator(); osc.type='sine'; osc.frequency.value=freq;
+    const g = ctx.createGain(); const t = now + i*0.09;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5, t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t+0.12);
+    osc.connect(g); g.connect(mg); osc.start(t); osc.stop(t+0.15);
+  });
+}
+
+// ── REDO: dois tons subindo ──
+function sndRedo() {
+  if (!_soundOn) return;
+  const ctx = getACtx(), now = ctx.currentTime;
+  const mg = masterGain(ctx, 0.25);
+  [330, 520].forEach((freq, i) => {
+    const osc = ctx.createOscillator(); osc.type='sine'; osc.frequency.value=freq;
+    const g = ctx.createGain(); const t = now + i*0.09;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5, t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t+0.12);
+    osc.connect(g); g.connect(mg); osc.start(t); osc.stop(t+0.15);
+  });
+}
+
+// ── ERROR: buzz grave ──
+function sndError() {
+  if (!_soundOn) return;
+  const ctx = getACtx(), now = ctx.currentTime;
+  const mg = masterGain(ctx, 0.2);
+  const osc = ctx.createOscillator(); osc.type='sawtooth'; osc.frequency.value=120;
+  const g = ctx.createGain(); g.gain.setValueAtTime(0.4, now); g.gain.exponentialRampToValueAtTime(0.001, now+0.2);
+  const f = ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=300;
+  osc.connect(f); f.connect(g); g.connect(mg); osc.start(now); osc.stop(now+0.25);
+}
+
+// ── CLEAR: cascata de pops ──
+function sndClear(count=5) {
+  if (!_soundOn) return;
+  const ctx = getACtx(), now = ctx.currentTime;
+  const n = Math.min(count, 8);
+  for (let i = 0; i < n; i++) {
+    const t = now + i * 0.055;
+    const mg = masterGain(ctx, 0.18);
+    const osc = ctx.createOscillator(); osc.type='sine';
+    osc.frequency.setValueAtTime(600 - i*40, t);
+    osc.frequency.exponentialRampToValueAtTime(100, t+0.1);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t+0.12);
+    osc.connect(g); g.connect(mg); osc.start(t); osc.stop(t+0.15);
+  }
+}
+
+// ── SAVE: ka-chunk satisfatório ──
+function sndSave() {
+  if (!_soundOn) return;
+  const ctx = getACtx(), now = ctx.currentTime;
+  const mg = masterGain(ctx, 0.3);
+  // Mechanical chunk
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 0.05, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random()*2-1) * (1 - i/d.length);
+  const ns = ctx.createBufferSource(); ns.buffer=buf;
+  const nf = ctx.createBiquadFilter(); nf.type='lowpass'; nf.frequency.value=800;
+  const ng = ctx.createGain(); ng.gain.value=0.5;
+  ns.connect(nf); nf.connect(ng); ng.connect(mg); ns.start(now);
+  // Confirm tone
+  [523, 659, 784].forEach((freq, i) => {
+    const osc = ctx.createOscillator(); osc.type='triangle'; osc.frequency.value=freq;
+    const g = ctx.createGain(); const t = now+0.06+i*0.08;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.35, t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t+0.18);
+    osc.connect(g); g.connect(mg); osc.start(t); osc.stop(t+0.2);
+  });
+}
+
+// ── LOAD: arpejo de sucesso ──
+function sndLoad() {
+  if (!_soundOn) return;
+  const ctx = getACtx(), now = ctx.currentTime;
+  const mg = masterGain(ctx, 0.28);
+  [392, 523, 659, 784, 1047].forEach((freq, i) => {
+    const osc = ctx.createOscillator(); osc.type='triangle'; osc.frequency.value=freq;
+    const g = ctx.createGain(); const t = now + i*0.07;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.4, t+0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, t+0.22);
+    osc.connect(g); g.connect(mg); osc.start(t); osc.stop(t+0.25);
+  });
+}
+
+// ── SELECT (peça/cor): tick leve ──
+function sndSelect() {
+  if (!_soundOn) return;
+  const ctx = getACtx(), now = ctx.currentTime;
+  const mg = masterGain(ctx, 0.15);
+  const osc = ctx.createOscillator(); osc.type='sine'; osc.frequency.value=1400;
+  const g = ctx.createGain(); g.gain.setValueAtTime(0.4, now); g.gain.exponentialRampToValueAtTime(0.001, now+0.04);
+  osc.connect(g); g.connect(mg); osc.start(now); osc.stop(now+0.05);
+}
+
+// ── WELCOME: jingle de abertura ──
+function sndWelcome() {
+  if (!_soundOn) return;
+  const ctx = getACtx(), now = ctx.currentTime;
+  const mg = masterGain(ctx, 0.22);
+  const melody = [523, 659, 784, 659, 784, 1047];
+  melody.forEach((freq, i) => {
+    const osc = ctx.createOscillator(); osc.type='triangle'; osc.frequency.value=freq;
+    const g = ctx.createGain(); const t = now + i*0.12;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(i===5?0.5:0.3, t+0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, t+(i===5?0.4:0.15));
+    osc.connect(g); g.connect(mg); osc.start(t); osc.stop(t+(i===5?0.5:0.2));
+  });
+}
+
+// ── LAYER CHANGE: woosh ──
+function sndLayer(up=true) {
+  if (!_soundOn) return;
+  const ctx = getACtx(), now = ctx.currentTime;
+  const mg = masterGain(ctx, 0.2);
+  const osc = ctx.createOscillator(); osc.type='sine';
+  osc.frequency.setValueAtTime(up?300:500, now);
+  osc.frequency.exponentialRampToValueAtTime(up?600:200, now+0.1);
+  const g = ctx.createGain(); g.gain.setValueAtTime(0.4, now); g.gain.exponentialRampToValueAtTime(0.001, now+0.12);
+  osc.connect(g); g.connect(mg); osc.start(now); osc.stop(now+0.15);
+}
+
+</script>
+</body>
+</html>
